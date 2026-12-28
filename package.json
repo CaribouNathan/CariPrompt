@@ -1,0 +1,144 @@
+{
+  "name": "cariprompt",
+  "productName": "CariPrompt",
+  "version": "2.2.11",
+  "description": "Prompteur multi-écrans — Caribou Labs",
+  "author": "Nathan Carrillat — Caribou Labs",
+  "homepage": "https://github.com/CaribouNathan/CariPrompt",
+  "license": "MIT",
+  "private": true,
+  "main": "dist/main/main.js",
+  "dependencies": {
+    "sherpa-onnx-node": "1.13.8"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "@types/node": "^26.6.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/tar-stream": "^3.1.4",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^44.4.0",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.12.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tar-stream": "^3.2.1",
+    "typescript": "^7.0.2",
+    "unbzip2-stream": "^1.4.3",
+    "unpdf": "^1.8.1",
+    "vite": "^8.3.0",
+    "word-extractor": "^1.0.4",
+    "zustand": "^5.0.15"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build && node scripts/build-main.mjs",
+    "start": "npm run build && electron .",
+    "dist:linux": "npm run build && node scripts/package-linux.mjs x64",
+    "dist:win": "npm run build && node scripts/package-win.mjs x64",
+    "dist:mac": "npm run build && node scripts/package-mac.mjs",
+    "dist:linux-arm64": "npm run build && node scripts/package-linux.mjs arm64",
+    "dist:win-arm64": "npm run build && node scripts/package-win.mjs arm64",
+    "test:tracking": "esbuild tests/tracking.ts --bundle --platform=node --outfile=node_modules/.cache/tracking.mjs --format=esm --log-level=error && node node_modules/.cache/tracking.mjs",
+    "test:find": "esbuild tests/find.ts --bundle --platform=node --outfile=node_modules/.cache/find.mjs --format=esm --log-level=error && node node_modules/.cache/find.mjs"
+  },
+  "build": {
+    "appId": "com.cariboulabs.cariprompt",
+    "productName": "CariPrompt",
+    "copyright": "© 2026 Caribou Labs — Licence MIT",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!node_modules/sherpa-onnx-darwin-*/**",
+      "!node_modules/sherpa-onnx-linux-arm64/**",
+      "!node_modules/sherpa-onnx-win-ia32/**"
+    ],
+    "asar": true,
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "files": [
+        "dist/**/*",
+        "package.json",
+        "!node_modules/sherpa-onnx-linux-*/**",
+        "!node_modules/sherpa-onnx-darwin-*/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "shortcutName": "CariPrompt",
+      "artifactName": "${productName}-${version}-Windows-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-Windows-Portable.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icons",
+      "category": "AudioVideo",
+      "maintainer": "Caribou Labs <contact@cariboulabs.fr>",
+      "synopsis": "Prompteur multi-écrans",
+      "executableName": "cariprompt",
+      "syncDesktopName": true,
+      "files": [
+        "dist/**/*",
+        "package.json",
+        "!node_modules/sherpa-onnx-win-*/**",
+        "!node_modules/sherpa-onnx-darwin-*/**"
+      ]
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}-Linux-${arch}.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": "cariprompt",
+        "name": "CariPrompt Project",
+        "description": "CariPrompt project",
+        "mimeType": "application/x-cariprompt",
+        "role": "Editor",
+        "icon": "build/icon"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/sherpa-onnx-*/**",
+      "dist/main/sttExtract.js"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "fr",
+      "es",
+      "de",
+      "it"
+    ]
+  },
+  "desktopName": "cariprompt.desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CaribouNathan/CariPrompt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CaribouNathan/CariPrompt/issues"
+  },
+  "keywords": [
+    "prompteur",
+    "teleprompter",
+    "electron",
+    "video",
+    "caribou-labs"
+  ]
+}
